@@ -1,0 +1,108 @@
+
+:root {
+  /* Huisstijl Eijerkamp */
+  --color-primary: #D51317;
+  --color-primary-dark: #A0140F;
+  --color-white: #FFFFFF;
+  --color-black: #101415;
+  --color-beige: #C6B098;
+  --color-beige-light: #D1C0AC;
+
+  /* Interface */
+  --color-background: #F7F7F7;
+  --color-text: var(--color-black);
+
+  /* Lettertype - later aanpasbaar */
+  --font-primary: Arial, sans-serif;
+
+  /* Animaties */
+  --transition-fast: 180ms ease;
+  --transition-normal: 250ms ease;
+
+  /* Afwerking */
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.06);
+  --radius-card: 10px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
+
+.header {
+    background: var(--color-white);
+    border-bottom: 3px solid var(--color-primary);
+    padding: 16px 0;
+}
+
+.header-inner{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    width: clamp(170px, 24vw, 260px);
+    height: auto;
+    display: block;
+}
+
+.content {
+  max-width: 1100px;
+  margin: 60px auto;
+  padding: 0 24px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.card, .help {
+  background: var(--color-white);
+  padding: 24px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.help {
+  margin-top: 24px;
+}
+
+@media (max-width: 520px) {
+    .header-inner {
+        flex-wrap: wrap;
+    }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  animation: fade-in-up 250ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .content {
+    animation: none;
+  }
+}

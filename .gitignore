@@ -18,3 +18,8 @@ IT_Inventory*
 # Environment variables and secrets
 .env
 .env.*
+
+# Vue / Node.js
+node_modules/
+dist/
+.vite/
