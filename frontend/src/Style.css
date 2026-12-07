@@ -348,6 +348,170 @@ body {
 
 
 /* =========================================
+   BEVESTIGINGSVENSTER / MODAL
+========================================= */
+
+/* Donkere achtergrond over de hele pagina */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+/* Popup zelf */
+.modal-content {
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+
+  background: var(--color-white);
+  border-radius: 12px;
+  padding: 32px;
+  box-sizing: border-box;
+
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  text-align: center;
+  animation: modal-appear 200ms ease-out;
+}
+
+/* Waarschuwingsicoon */
+.modal-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 20px;
+
+  background: #fff3f3;
+  color: var(--color-primary);
+  border-radius: 50%;
+
+  font-size: 24px;
+  font-weight: bold;
+}
+
+/* Titel */
+.modal-content h2 {
+  margin: 0 0 12px;
+  font-size: 1.4rem;
+  color: var(--color-black);
+}
+
+/* Beschrijving */
+.modal-content p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Knoppen */
+.modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.modal-button-secondary,
+.modal-button-danger {
+  flex: 1;
+  min-height: 44px;
+  padding: 12px 16px;
+
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: background var(--transition-fast);
+}
+
+/* Verder met aanvraag - primaire actie */
+.modal-button-secondary {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: 1px solid var(--color-primary);
+}
+
+.modal-button-secondary:hover {
+  background: var(--color-primary-dark);
+}
+
+/* Annuleren - subtiele tekstknop */
+.modal-button-danger {
+  background: transparent;
+  color: #666;
+  border: 1px solid transparent;
+  font-weight: 400;
+}
+
+.modal-button-danger:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* Ja, annuleren */
+.modal-button-danger {
+  background: var(--color-primary);
+  color: var(--color-white);
+  border: 1px solid var(--color-primary);
+}
+
+.modal-button-danger:hover {
+  background: var(--color-primary-dark);
+}
+
+.modal-actions button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Openingsanimatie */
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Mobiele schermen */
+@media (max-width: 520px) {
+  .modal-content {
+    padding: 24px;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+}
+
+/* Toegankelijkheid */
+@media (prefers-reduced-motion: reduce) {
+  .modal-content {
+    animation: none;
+  }
+}
+
+
+
+/* =========================================
    RESPONSIVE - MOBIELE SCHERMEN
 ========================================= */
 
@@ -415,4 +579,30 @@ body {
   .aanvraag-link {
     transition: none;
   }
+}
+
+
+/* Modal: primaire actie */
+.modal-actions .modal-button-secondary {
+  flex: 1;
+  background: var(--color-primary);
+  color: white;
+  border: 1px solid var(--color-primary);
+}
+
+/* Modal: annuleren als tekstknop */
+.modal-actions .modal-button-danger {
+  flex: 0 0 auto;
+  background: transparent;
+  color: #666;
+  border: none;
+  padding: 12px 8px;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.modal-actions .modal-button-danger:hover {
+  background: transparent;
+  color: var(--color-primary);
+  text-decoration: underline;
 }

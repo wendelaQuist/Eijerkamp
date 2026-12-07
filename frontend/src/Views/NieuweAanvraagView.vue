@@ -1,12 +1,22 @@
 
 <script setup>
+
 import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { useRouter } from 'vue-router'
+import AnnuleerModal from '../Components/AnnuleerModal.vue'
 
 const bestemdVoor = ref('mijzelf')
 const ontvanger = ref('')
 const afdeling = ref('')
 const toelichting = ref('')
+const toonAnnuleerModal = ref(false)
+const router = useRouter()
+
+function bevestigAnnuleren() {
+  toonAnnuleerModal.value = false
+  router.push('/')
+}
+
 const afdelingen = [
   'Magazijn',
   'Algemeen',
@@ -230,19 +240,33 @@ function verwijderApparaat(id) {
         </div>
       </section>
 
-      <div class="form-actions">
-        <RouterLink to="/" class="cancel-button">
-          Annuleren
-        </RouterLink>
+      
+<div class="form-actions">
+  <button
+    type="button"
+    class="cancel-button"
+    @click="toonAnnuleerModal = true"
+  >
+    Annuleren
+  </button>
 
-        <button type="button" class="submit-button" disabled>
-          Aanvraag indienen
-        </button>
-      </div>
-
+  <button
+    type="button"
+    class="submit-button"
+    disabled
+  >
+    Aanvraag indienen
+  </button>
+</div>
       <p class="form-hint">
         Indienen wordt beschikbaar zodra de aanvraagverwerking is gekoppeld.
-      </p>
+      </p>    
     </form>
+    <AnnuleerModal
+      :zichtbaar="toonAnnuleerModal"
+      @sluiten="toonAnnuleerModal = false"
+      @bevestigen="bevestigAnnuleren"
+    />
   </main>
 </template>
+
