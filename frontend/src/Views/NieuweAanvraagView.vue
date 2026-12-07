@@ -2,7 +2,7 @@
 <script setup>
 
 import { ref } from 'vue'
-import { useRouter } from 'vue-router'
+import { useRouter, onBeforeRouteLeave } from 'vue-router'
 import AnnuleerModal from '../Components/AnnuleerModal.vue'
 
 const bestemdVoor = ref('mijzelf')
@@ -12,9 +12,23 @@ const toelichting = ref('')
 const toonAnnuleerModal = ref(false)
 const router = useRouter()
 
+let bestemming = '/'
+let verlatenBevestigd = false
+onBeforeRouteLeave((to) => {
+    if (verlatenBevestigd) {
+        return true
+    }
+
+    bestemming = to.fullPath
+    toonAnnuleerModal.value = true
+
+    return false
+})
+
 function bevestigAnnuleren() {
-  toonAnnuleerModal.value = false
-  router.push('/')
+    verlatenBevestigd = true
+    toonAnnuleerModal.value = false
+    router.push('/')
 }
 
 const afdelingen = [
