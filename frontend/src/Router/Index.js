@@ -2,6 +2,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../Views/HomeView.vue'
 import NieuweAanvraagView from '../Views/NieuweAanvraagView.vue'
+import AanvraagBevestigingView from '@/Views/AanvraagBevestigingView.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -16,6 +17,11 @@ const router = createRouter({
      path: '/nieuwe-aanvraag',
      name: 'nieuwe-aanvraag',
      component: NieuweAanvraagView,
+    },
+    {
+      path: '/aanvraag-bevestiging',
+      name: 'aanvraag-bevestiging',
+      component: AanvraagBevestigingView,
     },
   ],
 })

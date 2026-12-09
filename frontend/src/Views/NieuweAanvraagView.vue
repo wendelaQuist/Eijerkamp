@@ -144,8 +144,16 @@ async function verstuurTestaanvraag() {
       )
     }
 
-    aanvraagResultaat.value =
-      `Testaanvraag ${gegevens.aanvraagnummer} is opgeslagen.`
+    
+verlatenBevestigd = true
+
+await router.push({
+  name: 'aanvraag-bevestiging',
+  query: {
+    nummer: gegevens.aanvraagnummer
+  }
+})
+
 
   } catch (error) {
     aanvraagFout.value =
