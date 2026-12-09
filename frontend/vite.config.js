@@ -11,6 +11,9 @@ export default defineConfig({
     vueDevTools()],
 
     server: {
+      proxy: {
+        '/api': 'http://127.0.0.1:5001' ,
+      },
       watch: {
         usePolling: true,
         interval: 1000,

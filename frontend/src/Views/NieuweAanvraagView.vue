@@ -9,6 +9,9 @@ const bestemdVoor = ref('mijzelf')
 const ontvanger = ref('')
 const afdeling = ref('')
 const toelichting = ref('')
+const aanvraagResultaat = ref('')
+const aanvraagFout = ref('')
+const verzenden = ref(false)
 const toonAnnuleerModal = ref(false)
 const router = useRouter()
 
@@ -103,6 +106,55 @@ function verwijderApparaat(id) {
     )
   }
 }
+
+async function verstuurTestaanvraag() {
+  aanvraagResultaat.value = ''
+  aanvraagFout.value = ''
+
+  if (
+    bestemdVoor.value === 'afdeling' &&
+    !afdelingen.includes(afdeling.value)
+  ) {
+    aanvraagFout.value = 'Selecteer een bestaande afdeling.'
+    return
+  }
+
+  verzenden.value = true
+
+  try {
+    const reactie = await fetch('/api/aanvragen', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        bestemdVoor: bestemdVoor.value,
+        ontvanger: ontvanger.value,
+        afdeling: afdeling.value,
+        apparaten: apparaten.value,
+        toelichting: toelichting.value
+      })
+    })
+
+    const gegevens = await reactie.json()
+
+    if (!reactie.ok) {
+      throw new Error(
+        gegevens.reden || 'De aanvraag kon niet worden opgeslagen.'
+      )
+    }
+
+    aanvraagResultaat.value =
+      `Testaanvraag ${gegevens.aanvraagnummer} is opgeslagen.`
+
+  } catch (error) {
+    aanvraagFout.value =
+      error.message || 'Er is een verbindingsfout opgetreden.'
+  } finally {
+    verzenden.value = false
+  }
+}
+
 </script>
 
 <template>
@@ -110,7 +162,7 @@ function verwijderApparaat(id) {
     <h1>Nieuwe aanvraag</h1>
     <p>Vraag nieuwe IT-apparatuur aan voor jezelf of je afdeling.</p>
 
-    <form class="aanvraag-formulier">
+    <form class="aanvraag-formulier" @submit.prevent="verstuurTestaanvraag">
 
       <!-- 1. Aanvrager -->
       <section class="form-section">
@@ -264,17 +316,23 @@ function verwijderApparaat(id) {
     Annuleren
   </button>
 
-  <button
-    type="button"
-    class="submit-button"
-    disabled
-  >
-    Aanvraag indienen
-  </button>
+  
+<button
+  type="submit"
+  class="submit-button"
+  :disabled="verzenden"
+>
+  {{ verzenden ? 'Bezig met verzenden...' : 'Aanvraag indienen' }}
+</button>
 </div>
-      <p class="form-hint">
-        Indienen wordt beschikbaar zodra de aanvraagverwerking is gekoppeld.
-      </p>    
+
+<p v-if="aanvraagResultaat" role="status">
+  {{ aanvraagResultaat }}
+</p>
+
+<p v-if="aanvraagFout" role="alert" style="color: var(--color-primary)">
+  {{ aanvraagFout }}
+</p>   
     </form>
     <AnnuleerModal
       :zichtbaar="toonAnnuleerModal"
